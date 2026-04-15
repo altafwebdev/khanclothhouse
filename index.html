@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khan Cloth House — Royal Fabric, Timeless Elegance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+
+/* ---------------------------------------------------
+   VARIABLES & RESET
+--------------------------------------------------- */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --forest:    #0D2B1A;
+  --forest-d:  #081810;
+  --forest-m:  #143522;
+  --forest-lt: #1C4A2E;
+  --forest-s:  #245C3A;
+  --sage:      #2E7D4F;
+  --sage-lt:   #3D9962;
+
+  --gold:      #C9960C;
+  --gold-lt:   #E8B030;
+  --gold-pale: #F5CF70;
+  --gold-dim:  #8B6A08;
+  --gold-bg:   rgba(201,150,12,0.06);
+  --gold-line: rgba(201,150,12,0.25);
+
+  --ivory:     #FAF5E8;
+  --ivory2:    #F3ECD6;
+  --ivory3:    #E8DFC4;
+  --cream:     #FFFDF7;
+  --white:     #FFFFFF;
+
+  --text-on-dark:  rgba(250,245,232,0.90);
+  --muted-on-dark: rgba(250,245,232,0.50);
+  --dim-on-dark:   rgba(250,245,232,0.28);
+
+  --ff-royal: 'Cormorant Garamond', Georgia, serif;
+  --ff-play:  'Playfair Display', Georgia, serif;
+  --ff-ui:    'Jost', system-ui, sans-serif;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.87, 0, 0.13, 1);
+
+  --shadow-gold: 0 8px 40px rgba(201,150,12,0.18);
+  --shadow-deep: 0 20px 60px rgba(0,0,0,0.45);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--ff-ui);
+  background: var(--ivory);
+  color: var(--forest);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Grain overlay on full page */
+body::after {
+  content:'';
+  position: fixed; inset:0; z-index: 9999;
+  pointer-events: none;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Damask/geometric background pattern reusable */
+.damask-bg {
+  background-image:
+    radial-gradient(ellipse 3px 3px at 20px 20px, rgba(201,150,12,0.12) 100%, transparent 100%),
+    radial-gradient(ellipse 2px 2px at 60px 60px, rgba(201,150,12,0.07) 100%, transparent 100%),
+    radial-gradient(ellipse 1px 1px at 40px 10px, rgba(201,150,12,0.09) 100%, transparent 100%);
+  background-size: 80px 80px;
+}
+
+/* ---------------------------------------------------
+   SCROLLBAR
+--------------------------------------------------- */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--forest-d); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ---------------------------------------------------
+   NAV
+--------------------------------------------------- */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:500;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 0 5%; height: 74px;
+  transition: background 0.5s, border-color 0.5s, box-shadow 0.5s;
+  border-bottom: 1px solid transparent;
+}
+nav.scrolled {
+  background: rgba(8,24,16,0.96);
+  border-bottom-color: rgba(201,150,12,0.22);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+  backdrop-filter: blur(20px);
+}
+.nav-brand { text-decoration:none; display:flex; flex-direction:column; line-height:1; }
+.nav-brand .b1 {
+  font-family: var(--ff-royal); font-size: 1.45rem; font-weight:600;
+  color: var(--gold-lt); letter-spacing: 0.04em;
+}
+.nav-brand .b2 {
+  font-family: var(--ff-ui); font-size: 0.5rem; font-weight:400;
+  letter-spacing: 0.45em; text-transform:uppercase;
+  color: var(--muted-on-dark); margin-top:2px;
+}
+.nav-links { display:flex; align-items:center; gap:0.1rem; list-style:none; }
+.nav-links a {
+  font-family: var(--ff-ui); font-size:0.68rem; font-weight:500;
+  letter-spacing: 0.22em; text-transform:uppercase; text-decoration:none;
+  color: rgba(250,245,232,0.65); padding:8px 14px; border-radius:2px;
+  transition:color 0.2s;
+}
+.nav-links a:hover { color: var(--gold-lt); }
+.nav-cta {
+  background: transparent !important;
+  border: 1px solid rgba(201,150,12,0.5) !important;
+  color: var(--gold-lt) !important;
+  border-radius: 2px !important;
+  transition: background 0.22s, border-color 0.22s !important;
+}
+.nav-cta:hover { background: rgba(201,150,12,0.12) !important; border-color: var(--gold-lt) !important; }
+.hamburger {
+  display:none; flex-direction:column; gap:5px;
+  background:none; border:none; cursor:pointer; padding:6px;
+}
+.hamburger span { display:block; width:22px; height:1.5px; background:var(--gold-lt); border-radius:2px; transition:0.3s; }
+.mob-nav {
+  display:none; position:fixed; top:74px; left:0; right:0; z-index:499;
+  background: rgba(8,24,16,0.98); backdrop-filter:blur(20px);
+  border-bottom: 1px solid rgba(201,150,12,0.18);
+  padding: 1.5rem 5%;
+}
+.mob-nav.open { display:block; }
+.mob-nav a {
+  display:block; font-family:var(--ff-ui); font-size:0.75rem; font-weight:500;
+  letter-spacing:0.25em; text-transform:uppercase; text-decoration:none;
+  color: rgba(250,245,232,0.7); padding:0.85rem 0;
+  border-bottom:1px solid rgba(250,245,232,0.06); transition:color 0.2s;
+}
+.mob-nav a:last-child { border-bottom:none; color:var(--gold-lt); padding-top:1.1rem; }
+
+/* ---------------------------------------------------
+   HERO
+--------------------------------------------------- */
+.hero {
+  position:relative; min-height:100vh;
+  display:flex; align-items:center;
+  overflow:hidden;
+  background: var(--forest-d);
+}
+/* Animated geometric fabric pattern */
+.hero-pattern {
+  position:absolute; inset:0; z-index:0; overflow:hidden;
+}
+.hero-pattern svg {
+  width:100%; height:100%; opacity:0.06;
+  animation: patternDrift 25s ease-in-out infinite alternate;
+}
+@keyframes patternDrift { from{transform:scale(1) rotate(0deg)} to{transform:scale(1.05) rotate(1.5deg)} }
+
+.hero-image-panel {
+  position:absolute; right:0; top:0; bottom:0; width:52%;
+  overflow:hidden; z-index:1;
+}
+.hero-image-panel::before {
+  content:''; position:absolute; inset:0; z-index:2;
+  background: linear-gradient(to right, var(--forest-d) 0%, transparent 35%),
+              linear-gradient(to top, rgba(8,24,16,0.75) 0%, transparent 55%),
+              linear-gradient(to bottom, rgba(8,24,16,0.4) 0%, transparent 40%);
+}
+.hero-img {
+  width:100%; height:100%; object-fit:cover; object-position:center 30%;
+  filter: saturate(0.85) brightness(0.6);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom { from{transform:scale(1.08)} to{transform:scale(1.0)} }
+
+.hero-content {
+  position:relative; z-index:2;
+  padding: 130px 5% 80px 6%;
+  max-width: 620px;
+}
+.hero-ornament {
+  display:flex; align-items:center; gap:14px; margin-bottom:2rem;
+  animation: fadeUp 1s var(--ease) 0.1s both;
+}
+.orn-line { flex:1; max-width:40px; height:1px; background:var(--gold); }
+.orn-diamond {
+  width:7px; height:7px; background:var(--gold);
+  transform:rotate(45deg); flex-shrink:0;
+}
+.orn-text {
+  font-family:var(--ff-ui); font-size:0.6rem; font-weight:500;
+  letter-spacing:0.4em; text-transform:uppercase; color:var(--gold-lt);
+}
+.hero h1 {
+  font-family: var(--ff-royal); font-weight:600;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height:1.0; letter-spacing:-0.01em;
+  color:var(--ivory); margin-bottom:0.4rem;
+  animation: fadeUp 1s var(--ease) 0.22s both;
+}
+.hero h1 em {
+  font-style:italic; color:var(--gold-lt);
+  display:block; font-weight:300;
+}
+.hero-divider {
+  display:flex; align-items:center; gap:10px; margin:1.5rem 0;
+  animation: fadeUp 1s var(--ease) 0.35s both;
+}
+.hero-divider span { width:60px; height:1px; background:rgba(201,150,12,0.4); }
+.hero-divider i {
+  font-style:normal; font-family:var(--ff-royal); font-size:1rem;
+  color:var(--gold); letter-spacing:0.1em;
+}
+.hero-sub {
+  font-family:var(--ff-royal); font-size:1.15rem; font-weight:300;
+  font-style:italic; color:var(--muted-on-dark); line-height:1.75;
+  max-width:420px; margin-bottom:2.5rem;
+  animation: fadeUp 1s var(--ease) 0.48s both;
+}
+.hero-actions {
+  display:flex; gap:1rem; flex-wrap:wrap;
+  animation: fadeUp 1s var(--ease) 0.62s both;
+}
+.btn-royal {
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--ff-ui); font-size:0.65rem; font-weight:600;
+  letter-spacing:0.25em; text-transform:uppercase; text-decoration:none;
+  padding:15px 30px; border-radius:2px; cursor:pointer; border:none;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 100%);
+  color: var(--forest-d);
+  box-shadow: 0 4px 28px rgba(201,150,12,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  position:relative; overflow:hidden; transition:transform 0.2s, box-shadow 0.2s;
+}
+.btn-royal::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg, var(--gold-lt), var(--gold));
+  opacity:0; transition:opacity 0.25s;
+}
+.btn-royal:hover { transform:translateY(-2px); box-shadow:0 8px 40px rgba(201,150,12,0.55); }
+.btn-royal:hover::before { opacity:1; }
+.btn-royal span { position:relative; z-index:1; }
+.btn-ghost-gold {
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--ff-ui); font-size:0.65rem; font-weight:500;
+  letter-spacing:0.22em; text-transform:uppercase; text-decoration:none;
+  padding:14px 26px; border-radius:2px; cursor:pointer;
+  background:transparent; color:var(--gold-lt);
+  border:1px solid rgba(201,150,12,0.45);
+  transition:background 0.22s, border-color 0.22s, transform 0.2s;
+}
+.btn-ghost-gold:hover { background:rgba(201,150,12,0.1); border-color:var(--gold-lt); transform:translateY(-2px); }
+
+.hero-trust {
+  display:flex; gap:2.5rem; margin-top:4rem; padding-top:2.5rem;
+  border-top:1px solid rgba(250,245,232,0.1);
+  animation: fadeUp 1s var(--ease) 0.78s both;
+  flex-wrap:wrap;
+}
+.trust-item { }
+.trust-num {
+  font-family:var(--ff-royal); font-size:2rem; font-weight:600;
+  color:var(--gold-lt); line-height:1; display:block;
+}
+.trust-lbl {
+  font-family:var(--ff-ui); font-size:0.6rem; font-weight:400;
+  letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--dim-on-dark); margin-top:4px; display:block;
+}
+
+/* ---------------------------------------------------
+   MARQUEE TICKER
+--------------------------------------------------- */
+.ticker {
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-dim));
+  overflow:hidden; padding:12px 0;
+  border-top:1px solid rgba(255,255,255,0.08);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.ticker-track {
+  display:flex; width:max-content;
+  animation: tickerRoll 28s linear infinite;
+}
+.ticker-item {
+  display:flex; align-items:center; gap:1.5rem; padding:0 2rem;
+  white-space:nowrap;
+  font-family:var(--ff-royal); font-size:0.95rem; font-weight:600;
+  letter-spacing:0.12em; color: var(--forest-d);
+}
+.ticker-dot { width:5px; height:5px; border-radius:50%; background:var(--forest-d); opacity:0.5; }
+@keyframes tickerRoll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ---------------------------------------------------
+   COMMON SECTION LAYOUT
+--------------------------------------------------- */
+section { padding:110px 5%; }
+.section-inner { max-width:1200px; margin:0 auto; }
+.eyebrow {
+  display:flex; align-items:center; gap:14px; margin-bottom:1.2rem;
+}
+.eyebrow .e-line { width:32px; height:1px; flex-shrink:0; }
+.eyebrow .e-line.gold { background:var(--gold); }
+.eyebrow .e-line.forest { background:var(--forest); }
+.eyebrow .e-text {
+  font-family:var(--ff-ui); font-size:0.6rem; font-weight:600;
+  letter-spacing:0.35em; text-transform:uppercase;
+}
+.eyebrow .e-text.gold { color:var(--gold-lt); }
+.eyebrow .e-text.forest-c { color:var(--sage); }
+.section-title {
+  font-family:var(--ff-royal); font-weight:600;
+  font-size:clamp(2rem, 4vw, 3.2rem); line-height:1.1;
+  letter-spacing:0.01em; margin-bottom:0.5rem;
+}
+.section-title em { font-style:italic; }
+.section-title.light { color:var(--ivory); }
+.section-title.light em { color:var(--gold-lt); }
+.section-title.dark  { color:var(--forest); }
+.section-title.dark em  { color:var(--gold); }
+.section-sub {
+  font-family:var(--ff-ui); font-weight:300; font-size:0.92rem;
+  line-height:1.8; max-width:520px; margin-top:0.6rem;
+}
+.section-sub.light { color:var(--muted-on-dark); }
+.section-sub.dark  { color:rgba(13,43,26,0.6); }
+
+/* ---------------------------------------------------
+   CATEGORIES / PRODUCTS
+--------------------------------------------------- */
+.categories-section {
+  background: var(--cream);
+  padding-top:100px; padding-bottom:100px;
+}
+.cat-header { text-align:center; margin-bottom:4rem; }
+.cat-header .section-sub { margin-left:auto; margin-right:auto; }
+.cat-header .eyebrow { justify-content:center; }
+
+.cat-grid {
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto;
+  gap:1.5px;
+  background:rgba(13,43,26,0.12);
+  border:1.5px solid rgba(13,43,26,0.12);
+  border-radius:4px;
+  overflow:hidden;
+}
+.cat-card {
+  position:relative; overflow:hidden;
+  background:var(--ivory2);
+  min-height:380px;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  cursor:pointer;
+}
+.cat-card:nth-child(1) { grid-column:1; grid-row:1; }
+.cat-card:nth-child(2) { grid-column:2; grid-row:1 / 3; min-height:500px; }
+.cat-card:nth-child(3) { grid-column:1; grid-row:2; }
+/* 4th card spans full row below on mobile, or another cell */
+
+.cat-card-img {
+  position:absolute; inset:0;
+  background-size:cover; background-position:center;
+  transition:transform 0.7s var(--ease), filter 0.4s;
+  filter:saturate(0.8) brightness(0.65);
+}
+.cat-card:hover .cat-card-img { transform:scale(1.06); filter:saturate(1) brightness(0.55); }
+.cat-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(8,24,16,0.88) 0%, rgba(8,24,16,0.2) 55%, transparent 100%);
+  transition:background 0.4s;
+}
+.cat-card:hover .cat-overlay {
+  background:linear-gradient(to top, rgba(8,24,16,0.94) 0%, rgba(8,24,16,0.35) 60%, transparent 100%);
+}
+.cat-content {
+  position:relative; z-index:2; padding:2rem 2.2rem;
+}
+.cat-tag {
+  display:inline-block;
+  font-family:var(--ff-ui); font-size:0.55rem; font-weight:600;
+  letter-spacing:0.3em; text-transform:uppercase;
+  background:rgba(201,150,12,0.2); border:1px solid rgba(201,150,12,0.4);
+  color:var(--gold-lt); padding:4px 12px; border-radius:2px;
+  margin-bottom:0.7rem;
+}
+.cat-name {
+  font-family:var(--ff-royal); font-size:2rem; font-weight:600;
+  color:var(--ivory); line-height:1.1; margin-bottom:0.5rem;
+  transition:color 0.25s;
+}
+.cat-name em { font-style:italic; font-weight:300; color:var(--gold-pale); }
+.cat-card:hover .cat-name { color:var(--white); }
+.cat-desc {
+  font-family:var(--ff-ui); font-size:0.8rem; font-weight:300;
+  color:rgba(250,245,232,0.55); line-height:1.65; margin-bottom:1rem;
+  max-width:300px;
+}
+.cat-link {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--ff-ui); font-size:0.62rem; font-weight:600;
+  letter-spacing:0.22em; text-transform:uppercase;
+  text-decoration:none; color:var(--gold-lt);
+  border-bottom:1px solid rgba(201,150,12,0.35);
+  padding-bottom:2px;
+  transition:color 0.2s, border-color 0.2s, gap 0.2s;
+}
+.cat-link:hover { color:var(--gold-pale); border-color:var(--gold-lt); gap:12px; }
+.cat-link-arrow { font-size:0.9rem; transition:transform 0.2s; }
+.cat-link:hover .cat-link-arrow { transform:translateX(4px); }
+
+/* Bridal — full-width spanning card (4th) */
+.cat-card.bridal {
+  grid-column: 1 / -1;
+  min-height:300px;
+  flex-direction:row; align-items:flex-end;
+}
+.cat-card.bridal .cat-content { max-width:480px; }
+.cat-card.bridal .cat-name { font-size:2.5rem; }
+.cat-card.bridal .cat-badge {
+  position:absolute; top:2rem; right:2rem;
+  background:rgba(201,150,12,0.15); border:1px solid rgba(201,150,12,0.35);
+  border-radius:2px; padding:1rem 1.4rem; text-align:center;
+}
+.cat-badge .cb-num { font-family:var(--ff-royal); font-size:1.8rem; font-weight:600; color:var(--gold-lt); display:block; line-height:1; }
+.cat-badge .cb-lbl { font-family:var(--ff-ui); font-size:0.55rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(201,150,12,0.65); margin-top:3px; display:block; }
+
+/* ---------------------------------------------------
+   ABOUT
+--------------------------------------------------- */
+.about-section {
+  background: var(--forest-d);
+  position:relative; overflow:hidden;
+}
+.about-section::before {
+  content:''; position:absolute; inset:0; z-index:0;
+  opacity:0.04;
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 18px, rgba(201,150,12,0.6) 18px, rgba(201,150,12,0.6) 19px),
+                    repeating-linear-gradient(-45deg, transparent, transparent 18px, rgba(201,150,12,0.3) 18px, rgba(201,150,12,0.3) 19px);
+  background-size:40px 40px;
+}
+.about-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:6rem; align-items:center; position:relative; z-index:1;
+}
+.about-img-col { position:relative; }
+.about-img-frame {
+  position:relative; border-radius:2px; overflow:hidden;
+  aspect-ratio:4/5;
+}
+.about-img-frame img {
+  width:100%; height:100%; object-fit:cover; object-position:center;
+  filter:saturate(0.85) brightness(0.75);
+  transition:transform 0.8s var(--ease);
+}
+.about-img-frame:hover img { transform:scale(1.04); }
+.about-img-frame::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(8,24,16,0.55) 0%, transparent 60%);
+}
+/* Floating credential card */
+.about-cred {
+  position:absolute; bottom:-1.5rem; right:-1.5rem;
+  background:var(--gold); color:var(--forest-d);
+  padding:1.4rem 1.6rem; border-radius:2px;
+  box-shadow: var(--shadow-deep);
+  text-align:center; min-width:130px;
+}
+.about-cred .cred-num { font-family:var(--ff-royal); font-size:2.2rem; font-weight:700; line-height:1; display:block; }
+.about-cred .cred-lbl { font-family:var(--ff-ui); font-size:0.55rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; opacity:0.75; margin-top:4px; display:block; }
+/* Gold border offset */
+.about-img-frame::before {
+  content:''; position:absolute; top:1rem; left:1rem; right:1rem; bottom:1rem;
+  border:1px solid rgba(201,150,12,0.2); z-index:3; pointer-events:none; border-radius:2px;
+}
+.about-corner { position:absolute; bottom:-2.5rem; left:-2.5rem; width:120px; height:120px; border:1px solid rgba(201,150,12,0.25); border-radius:2px; z-index:-1; }
+
+.about-text-col { }
+.about-quote {
+  font-family:var(--ff-royal); font-size:1.2rem; font-style:italic; font-weight:300;
+  color:var(--muted-on-dark); line-height:1.75;
+  border-left:2px solid var(--gold); padding-left:1.5rem;
+  margin:1.5rem 0 1.8rem;
+}
+.about-body {
+  font-family:var(--ff-ui); font-size:0.88rem; font-weight:300;
+  color:var(--muted-on-dark); line-height:1.9; margin-bottom:2rem;
+}
+.about-values { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2.5rem; }
+.value-card {
+  padding:1.2rem 1.4rem;
+  background:rgba(250,245,232,0.04); border:1px solid rgba(250,245,232,0.08);
+  border-radius:2px; transition:border-color 0.25s, background 0.25s;
+}
+.value-card:hover { border-color:rgba(201,150,12,0.3); background:rgba(201,150,12,0.05); }
+.value-icon { font-size:1.3rem; margin-bottom:0.5rem; display:block; }
+.value-title { font-family:var(--ff-royal); font-size:1rem; font-weight:600; color:var(--ivory); margin-bottom:0.2rem; }
+.value-text { font-family:var(--ff-ui); font-size:0.75rem; font-weight:300; color:var(--dim-on-dark); line-height:1.5; }
+
+/* ---------------------------------------------------
+   SPECIAL OFFERS
+--------------------------------------------------- */
+.offers-section {
+  background: var(--ivory2);
+  position:relative; overflow:hidden;
+}
+.offers-section::before {
+  content:'OFFERS'; position:absolute; font-family:var(--ff-royal);
+  font-size:16vw; font-weight:700; color:rgba(13,43,26,0.025);
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  pointer-events:none; white-space:nowrap; letter-spacing:-0.04em;
+}
+.offers-header { text-align:center; margin-bottom:4.5rem; }
+.offers-header .eyebrow { justify-content:center; }
+.offers-header .section-sub { margin:0 auto; }
+.offers-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5px; background:rgba(13,43,26,0.1); border:1.5px solid rgba(13,43,26,0.1); border-radius:4px; overflow:hidden; }
+.offer-card {
+  background:var(--ivory); padding:2.5rem 2rem;
+  position:relative; overflow:hidden;
+  transition:background 0.3s;
+}
+.offer-card:hover { background: var(--cream); }
+.offer-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--gold), var(--gold-lt));
+  transform:scaleX(0); transform-origin:left;
+  transition:transform 0.4s var(--ease);
+}
+.offer-card:hover::before { transform:scaleX(1); }
+.offer-num {
+  font-family:var(--ff-royal); font-size:5rem; font-weight:700;
+  color:rgba(13,43,26,0.05); line-height:1;
+  position:absolute; top:1rem; right:1.2rem;
+  letter-spacing:-0.04em; transition:color 0.3s;
+}
+.offer-card:hover .offer-num { color:rgba(13,43,26,0.08); }
+.offer-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--ff-ui); font-size:0.58rem; font-weight:600;
+  letter-spacing:0.3em; text-transform:uppercase;
+  background:rgba(201,150,12,0.1); border:1px solid rgba(201,150,12,0.3);
+  color:var(--gold); padding:4px 12px; border-radius:2px; margin-bottom:1.2rem;
+}
+.offer-icon { font-size:0.95rem; }
+.offer-title { font-family:var(--ff-royal); font-size:1.5rem; font-weight:600; color:var(--forest); margin-bottom:0.4rem; line-height:1.15; }
+.offer-sub { font-family:var(--ff-ui); font-size:0.78rem; font-weight:300; color:rgba(13,43,26,0.55); line-height:1.65; margin-bottom:1.5rem; }
+.offer-price-row { display:flex; align-items:baseline; gap:0.6rem; margin-bottom:1.2rem; }
+.offer-price { font-family:var(--ff-royal); font-size:1.6rem; font-weight:600; color:var(--forest); }
+.offer-price sup { font-size:0.8rem; font-weight:400; }
+.offer-original { font-family:var(--ff-ui); font-size:0.85rem; color:rgba(13,43,26,0.35); text-decoration:line-through; }
+.offer-discount { font-family:var(--ff-ui); font-size:0.7rem; font-weight:600; background:rgba(192,57,10,0.1); color:#c0390a; padding:2px 8px; border-radius:2px; }
+.offer-cta {
+  display:inline-flex; align-items:center; gap:7px;
+  font-family:var(--ff-ui); font-size:0.62rem; font-weight:600;
+  letter-spacing:0.2em; text-transform:uppercase; text-decoration:none;
+  color:var(--forest); border-bottom:1px solid rgba(13,43,26,0.25);
+  padding-bottom:2px; transition:color 0.2s, border-color 0.2s, gap 0.2s;
+}
+.offer-cta:hover { color:var(--gold); border-color:var(--gold); gap:12px; }
+/* Featured offer */
+.offer-card.featured { background:var(--forest); }
+.offer-card.featured:hover { background:var(--forest-m); }
+.offer-card.featured .offer-title { color:var(--ivory); }
+.offer-card.featured .offer-sub { color:var(--muted-on-dark); }
+.offer-card.featured .offer-price { color:var(--gold-lt); }
+.offer-card.featured .offer-original { color:rgba(250,245,232,0.3); }
+.offer-card.featured .offer-discount { background:rgba(201,150,12,0.15); color:var(--gold-lt); }
+.offer-card.featured .offer-cta { color:var(--gold-lt); border-color:rgba(201,150,12,0.3); }
+.offer-card.featured .offer-cta:hover { color:var(--gold-pale); border-color:var(--gold-lt); }
+.offer-card.featured .offer-num { color:rgba(250,245,232,0.04); }
+.offer-card.featured::before { background:linear-gradient(90deg, var(--gold-lt), var(--gold-pale)); }
+
+/* ---------------------------------------------------
+   TRUST BAND
+--------------------------------------------------- */
+.trust-band {
+  background: var(--forest);
+  padding:60px 5%;
+  border-top:1px solid rgba(201,150,12,0.15);
+  border-bottom:1px solid rgba(201,150,12,0.15);
+}
+.trust-band-inner {
+  max-width:1000px; margin:0 auto;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:0; text-align:center;
+}
+.tb-item {
+  padding:1.5rem 1rem;
+  border-right:1px solid rgba(201,150,12,0.15);
+}
+.tb-item:last-child { border-right:none; }
+.tb-icon { font-size:1.6rem; margin-bottom:0.6rem; display:block; }
+.tb-num { font-family:var(--ff-royal); font-size:2.2rem; font-weight:600; color:var(--gold-lt); display:block; line-height:1; }
+.tb-label { font-family:var(--ff-ui); font-size:0.6rem; font-weight:400; letter-spacing:0.2em; text-transform:uppercase; color:var(--dim-on-dark); margin-top:5px; display:block; }
+
+/* ---------------------------------------------------
+   CONTACT
+--------------------------------------------------- */
+.contact-section { background:var(--forest-d); position:relative; overflow:hidden; }
+.contact-section::after {
+  content:''; position:absolute; top:-150px; right:-150px;
+  width:500px; height:500px; border-radius:50%;
+  background:radial-gradient(circle, rgba(201,150,12,0.07) 0%, transparent 70%);
+  pointer-events:none;
+}
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; position:relative; z-index:1; }
+.contact-left { }
+.contact-info-list { list-style:none; margin-bottom:2.5rem; }
+.contact-info-list li {
+  display:flex; gap:1.2rem; align-items:flex-start;
+  padding:1.2rem 0; border-bottom:1px solid rgba(250,245,232,0.07);
+}
+.contact-info-list li:last-child { border-bottom:none; }
+.ci-icon {
+  width:42px; height:42px; border-radius:2px; flex-shrink:0;
+  background:rgba(201,150,12,0.1); border:1px solid rgba(201,150,12,0.22);
+  display:flex; align-items:center; justify-content:center; font-size:1rem;
+}
+.ci-lbl { font-family:var(--ff-ui); font-size:0.58rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:3px; display:block; }
+.ci-val { font-family:var(--ff-ui); font-size:0.88rem; font-weight:300; color:var(--text-on-dark); line-height:1.5; }
+.ci-val a { color:var(--text-on-dark); text-decoration:none; transition:color 0.2s; }
+.ci-val a:hover { color:var(--gold-lt); }
+
+.wa-btn {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  background:#1A7A3C; color:var(--cream); padding:16px 28px;
+  border-radius:2px; text-decoration:none; width:100%;
+  font-family:var(--ff-ui); font-size:0.68rem; font-weight:600;
+  letter-spacing:0.2em; text-transform:uppercase;
+  box-shadow:0 4px 24px rgba(26,122,60,0.35);
+  transition:background 0.2s, transform 0.2s, box-shadow 0.2s;
+  margin-bottom:1rem;
+}
+.wa-btn:hover { background:#228B47; transform:translateY(-2px); box-shadow:0 8px 36px rgba(26,122,60,0.5); }
+.wa-btn svg { width:22px; height:22px; flex-shrink:0; }
+.hours-title { font-family:var(--ff-ui); font-size:0.6rem; font-weight:600; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); margin-bottom:0.75rem; margin-top:2rem; }
+.hours-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid rgba(250,245,232,0.07); border-radius:2px; overflow:hidden; }
+.hr-row { display:flex; justify-content:space-between; align-items:center; padding:0.75rem 1rem; border-bottom:1px solid rgba(250,245,232,0.06); }
+.hr-row:nth-child(2n) { border-left:1px solid rgba(250,245,232,0.06); }
+.hr-row:last-child, .hr-row:nth-last-child(2) { border-bottom:none; }
+.hr-day { font-family:var(--ff-ui); font-size:0.75rem; color:var(--muted-on-dark); }
+.hr-time { font-family:var(--ff-ui); font-size:0.75rem; font-weight:500; color:var(--text-on-dark); }
+
+.contact-right { }
+.map-wrap {
+  border-radius:2px; overflow:hidden; border:1px solid rgba(250,245,232,0.1);
+  height:370px; margin-bottom:1.2rem; position:relative;
+}
+.map-wrap iframe { width:100%; height:100%; border:none; display:block; filter:grayscale(0.3) contrast(1.05) brightness(0.85); }
+.map-actions { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
+.map-btn {
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  padding:11px 16px; border-radius:2px;
+  font-family:var(--ff-ui); font-size:0.62rem; font-weight:600;
+  letter-spacing:0.18em; text-transform:uppercase; text-decoration:none;
+  border:1px solid rgba(250,245,232,0.12); color:rgba(250,245,232,0.55);
+  transition:border-color 0.2s, color 0.2s, background 0.2s;
+}
+.map-btn:hover { border-color:rgba(201,150,12,0.45); color:var(--gold-lt); background:rgba(201,150,12,0.06); }
+
+/* ---------------------------------------------------
+   FOOTER
+--------------------------------------------------- */
+footer {
+  background:var(--forest-d);
+  border-top:1px solid rgba(201,150,12,0.18);
+  padding:5.5rem 5% 2.5rem;
+}
+.footer-grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1.3fr;
+  gap:4rem; max-width:1200px; margin:0 auto;
+  padding-bottom:4rem; border-bottom:1px solid rgba(250,245,232,0.07);
+}
+.footer-brand-logo {
+  font-family:var(--ff-royal); font-size:1.6rem; font-weight:600;
+  color:var(--gold-lt); display:block; margin-bottom:0.3rem;
+}
+.footer-brand-sub {
+  font-family:var(--ff-ui); font-size:0.5rem; letter-spacing:0.45em;
+  text-transform:uppercase; color:var(--dim-on-dark); display:block; margin-bottom:1.5rem;
+}
+.footer-bio {
+  font-family:var(--ff-ui); font-size:0.8rem; font-weight:300;
+  color:rgba(250,245,232,0.4); line-height:1.8; max-width:240px; margin-bottom:1.5rem;
+}
+.footer-col-title { font-family:var(--ff-ui); font-size:0.58rem; font-weight:600; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:1.4rem; display:block; }
+.footer-links { list-style:none; }
+.footer-links li { margin-bottom:0.65rem; }
+.footer-links a { font-family:var(--ff-ui); font-size:0.82rem; font-weight:300; color:rgba(250,245,232,0.42); text-decoration:none; transition:color 0.2s; }
+.footer-links a:hover { color:var(--gold-lt); }
+.footer-contact-line { font-family:var(--ff-ui); font-size:0.82rem; font-weight:300; color:rgba(250,245,232,0.42); margin-bottom:0.7rem; }
+.footer-contact-line a { color:rgba(250,245,232,0.42); text-decoration:none; transition:color 0.2s; }
+.footer-contact-line a:hover { color:var(--gold-lt); }
+.footer-bottom {
+  max-width:1200px; margin:2.5rem auto 0;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+}
+.footer-copy { font-family:var(--ff-ui); font-size:0.68rem; font-weight:300; color:rgba(250,245,232,0.22); letter-spacing:0.05em; }
+.footer-sig { font-family:var(--ff-royal); font-style:italic; font-size:0.88rem; color:rgba(201,150,12,0.35); }
+
+/* ---------------------------------------------------
+   SCROLL REVEALS
+--------------------------------------------------- */
+.sr   { opacity:0; transform:translateY(28px); transition:opacity 0.75s var(--ease), transform 0.75s var(--ease); }
+.sr-l { opacity:0; transform:translateX(-28px); transition:opacity 0.75s var(--ease), transform 0.75s var(--ease); }
+.sr-r { opacity:0; transform:translateX(28px); transition:opacity 0.75s var(--ease), transform 0.75s var(--ease); }
+.sr.in, .sr-l.in, .sr-r.in { opacity:1; transform:none; }
+.d1{transition-delay:.08s} .d2{transition-delay:.16s} .d3{transition-delay:.24s}
+.d4{transition-delay:.32s} .d5{transition-delay:.40s} .d6{transition-delay:.48s}
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+/* ---------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------- */
+@media (max-width: 1024px) {
+  .cat-grid { grid-template-columns:1fr 1fr; }
+  .cat-card:nth-child(2) { grid-column:2; grid-row:1; min-height:380px; }
+  .about-grid { grid-template-columns:1fr; gap:3.5rem; }
+  .about-img-col { max-width:460px; }
+  .offers-grid { grid-template-columns:1fr 1fr; }
+  .trust-band-inner { grid-template-columns:repeat(2,1fr); }
+  .tb-item:nth-child(2) { border-right:none; }
+  .tb-item:nth-child(3) { border-top:1px solid rgba(201,150,12,0.15); }
+  .tb-item:nth-child(4) { border-top:1px solid rgba(201,150,12,0.15); border-right:none; }
+  .contact-grid { grid-template-columns:1fr; gap:3.5rem; }
+  .footer-grid { grid-template-columns:1fr 1fr; gap:2.5rem; }
+}
+@media (max-width: 768px) {
+  nav { padding:0 5%; }
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  section { padding:75px 5%; }
+  .hero-image-panel { width:100%; opacity:0.25; }
+  .hero-content { max-width:100%; padding:130px 5% 90px; }
+  .cat-grid { grid-template-columns:1fr; background:none; border:none; gap:1rem; }
+  .cat-card { min-height:300px; border-radius:4px; }
+  .cat-card:nth-child(2) { grid-column:1; grid-row:auto; min-height:360px; }
+  .cat-card.bridal { min-height:280px; }
+  .cat-card.bridal .cat-badge { display:none; }
+  .about-grid { grid-template-columns:1fr; }
+  .about-values { grid-template-columns:1fr; }
+  .offers-grid { grid-template-columns:1fr; background:none; border:none; gap:1rem; }
+  .offer-card { border-radius:4px; border:1px solid rgba(13,43,26,0.12); }
+  .offer-card.featured { border:none; }
+  .trust-band-inner { grid-template-columns:1fr 1fr; }
+  .footer-grid { grid-template-columns:1fr; gap:2rem; }
+  .footer-bottom { flex-direction:column; text-align:center; }
+  .map-actions { grid-template-columns:1fr; }
+  .hours-grid { grid-template-columns:1fr; }
+  .hr-row:nth-child(2n) { border-left:none; }
+  .hr-row:nth-last-child(2) { border-bottom:1px solid rgba(250,245,232,0.06); }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size:2.8rem; }
+  .hero-actions { flex-direction:column; align-items:flex-start; }
+  .btn-royal, .btn-ghost-gold { width:100%; justify-content:center; }
+  .hero-trust { gap:1.5rem; }
+  .trust-band-inner { grid-template-columns:1fr 1fr; }
+  .tb-item:nth-child(2) { border-right:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ---- NAV ----------------------------------------- -->
+<nav id="mainNav">
+  <a href="#home" class="nav-brand">
+    <span class="b1">Khan Cloth House</span>
+    <span class="b2">Royal Fabrics · Since 2023</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/923001234567" target="_blank" rel="noopener" class="nav-cta">WhatsApp Us</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMob()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a href="#categories" onclick="closeMob()">Collections</a>
+  <a href="#about"      onclick="closeMob()">Our Story</a>
+  <a href="#offers"     onclick="closeMob()">Special Offers</a>
+  <a href="#contact"    onclick="closeMob()">Contact</a>
+  <a href="https://wa.me/923001234567" target="_blank" rel="noopener">Order on WhatsApp ?</a>
+</div>
+
+<!-- ---- HERO ---------------------------------------- -->
+<section class="hero" id="home">
+  <!-- Geometric fabric pattern SVG -->
+  <div class="hero-pattern">
+    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="fabric" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+          <rect width="60" height="60" fill="none"/>
+          <!-- Diagonal lines -->
+          <line x1="0" y1="0" x2="60" y2="60" stroke="#C9960C" stroke-width="0.5"/>
+          <line x1="60" y1="0" x2="0" y2="60" stroke="#C9960C" stroke-width="0.5"/>
+          <!-- Diamond at center -->
+          <polygon points="30,5 55,30 30,55 5,30" fill="none" stroke="#C9960C" stroke-width="0.5"/>
+          <circle cx="30" cy="30" r="3" fill="none" stroke="#C9960C" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="600" fill="url(#fabric)"/>
+    </svg>
+  </div>
+
+  <!-- Right image panel -->
+  <div class="hero-image-panel">
+    <img class="hero-img"
+      src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=85"
+      alt="Luxury fabric collection" loading="eager">
+  </div>
+
+  <!-- Left text content -->
+  <div class="hero-content">
+    <div class="hero-ornament">
+      <div class="orn-line"></div>
+      <div class="orn-diamond"></div>
+      <span class="orn-text">Pakistan's Royal Cloth House</span>
+      <div class="orn-diamond"></div>
+      <div class="orn-line"></div>
+    </div>
+
+    <h1>
+      Fabric That <em>Speaks<br>of Royalty</em>
+    </h1>
+
+    <div class="hero-divider">
+      <span></span>
+      <i>? &nbsp; &nbsp;Khan Cloth House&nbsp; &nbsp; ?</i>
+      <span></span>
+    </div>
+
+    <p class="hero-sub">From the finest lawns and pure silk to embroidered chiffons and bridal organzas — every thread tells a story of craftsmanship, culture and timeless elegance.</p>
+
+    <div class="hero-actions">
+      <a href="#categories" class="btn-royal"><span>Explore Collections</span></a>
+      <a href="https://wa.me/923001234567?text=Assalam%20o%20Alaikum!%20I%20would%20like%20to%20inquire%20about%20your%20fabric%20collections." target="_blank" rel="noopener" class="btn-ghost-gold">Order via WhatsApp</a>
+    </div>
+
+    <div class="hero-trust">
+      <div class="trust-item">
+        <span class="trust-num">1.5+</span>
+        <span class="trust-lbl">Years of Trust</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-num">2,000+</span>
+        <span class="trust-lbl">Happy Customers</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-num">500+</span>
+        <span class="trust-lbl">Fabric Varieties</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---- TICKER -------------------------------------- -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-item"><span>Premium Lawn Fabric</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>Pure Silk & Chiffon</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>Bridal Lehenga Fabric</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>Kids Soft Cotton</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>Men's Linen & Khaddar</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>Embroidered Organza</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>Velvet & Jamawar</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>Premium Lawn Fabric</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>Pure Silk & Chiffon</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>Bridal Lehenga Fabric</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>Kids Soft Cotton</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>Men's Linen & Khaddar</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>Embroidered Organza</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>Velvet & Jamawar</span><span class="ticker-dot"></span></div>
+  </div>
+</div>
+
+<!-- ---- CATEGORIES ---------------------------------- -->
+<section class="categories-section" id="categories">
+  <div class="section-inner">
+    <div class="cat-header sr">
+      <div class="eyebrow">
+        <div class="e-line forest"></div>
+        <span class="e-text forest-c">Our Collections</span>
+        <div class="e-line forest"></div>
+      </div>
+      <h2 class="section-title dark">Crafted for Every <em>Occasion</em></h2>
+      <p class="section-sub dark">From everyday elegance to once-in-a-lifetime celebrations — discover fabrics curated for every chapter of life.</p>
+    </div>
+
+    <div class="cat-grid">
+
+      <!-- Men's Fabric -->
+      <div class="cat-card sr d1">
+        <div class="cat-card-img" style="background-image:url('https://images.unsplash.com/photo-1594938298603-c8148c4b4de0?w=800&q=80')"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <span class="cat-tag">Menswear</span>
+          <h3 class="cat-name">Men's <em>Fabric</em></h3>
+          <p class="cat-desc">Shalwar kameez cloth, linen, khaddar, and suiting fabric in classic and contemporary weaves.</p>
+          <a href="https://wa.me/923001234567?text=I%20am%20interested%20in%20Men's%20fabric%20collection." target="_blank" rel="noopener" class="cat-link">Explore <span class="cat-link-arrow">?</span></a>
+        </div>
+      </div>
+
+      <!-- Women's Fabric — tall card -->
+      <div class="cat-card sr d2">
+        <div class="cat-card-img" style="background-image:url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&q=80'); background-position:center top;"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <span class="cat-tag">Womenswear</span>
+          <h3 class="cat-name">Women's <em>Fabric</em></h3>
+          <p class="cat-desc">Premium lawn, georgette, chiffon, and embroidered fabric for every style and season.</p>
+          <a href="https://wa.me/923001234567?text=I%20am%20interested%20in%20Women's%20fabric%20collection." target="_blank" rel="noopener" class="cat-link">Explore <span class="cat-link-arrow">?</span></a>
+        </div>
+      </div>
+
+      <!-- Kids Collection -->
+      <div class="cat-card sr d3">
+        <div class="cat-card-img" style="background-image:url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80')"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <span class="cat-tag">Children</span>
+          <h3 class="cat-name">Kids <em>Collection</em></h3>
+          <p class="cat-desc">Soft, skin-friendly cotton and printed fabric in playful colours — safe and comfortable for little ones.</p>
+          <a href="https://wa.me/923001234567?text=I%20am%20interested%20in%20Kids%20fabric%20collection." target="_blank" rel="noopener" class="cat-link">Explore <span class="cat-link-arrow">?</span></a>
+        </div>
+      </div>
+
+      <!-- Bridal — full width -->
+      <div class="cat-card bridal sr d4">
+        <div class="cat-card-img" style="background-image:url('https://images.unsplash.com/photo-1519741347686-c1e0aadf4611?w=1400&q=80'); background-position:center 35%;"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <span class="cat-tag">? Premium</span>
+          <h3 class="cat-name">Bridal <em>Collection</em></h3>
+          <p class="cat-desc">Velvet, jamawar, embroidered organza, and silk lehenga fabric — crafted for your most precious day.</p>
+          <a href="https://wa.me/923001234567?text=I%20am%20interested%20in%20Bridal%20fabric%20collection." target="_blank" rel="noopener" class="cat-link">View Bridal Range <span class="cat-link-arrow">?</span></a>
+        </div>
+        <div class="cat-badge">
+          <span class="cb-num">50+</span>
+          <span class="cb-lbl">Bridal<br>Varieties</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ---- ABOUT --------------------------------------- -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+
+      <div class="about-img-col sr-l">
+        <div class="about-img-frame">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&q=80" alt="Khan Cloth House interior">
+          <div class="about-cred">
+            <span class="cred-num">1.5+</span>
+            <span class="cred-lbl">Years Trusted</span>
+          </div>
+        </div>
+        <div class="about-corner"></div>
+      </div>
+
+      <div class="about-text-col sr-r">
+        <div class="eyebrow">
+          <div class="e-line gold"></div>
+          <span class="e-text gold">Our Story</span>
+        </div>
+        <h2 class="section-title light">Woven With <em>Passion</em>,<br>Sold With Integrity</h2>
+        <p class="about-quote">"Every metre of fabric we stock is chosen as if it were for our own family — because in Lahore, our customers are family."</p>
+        <p class="about-body">Khan Cloth House was born from a simple belief: that quality fabric should be accessible, and that every customer deserves honest advice and a personal touch. Since opening our doors in 2023, we have grown from a small corner shop to a trusted name across Lahore — serving brides, mothers, families, and fashion enthusiasts who know that the story of any great outfit begins with the right cloth.<br><br>In just 1.5 years, we have built something we are deeply proud of: a reputation for genuine quality, fair pricing, and the kind of personal service that no online retailer can replicate.</p>
+
+        <div class="about-values">
+          <div class="value-card">
+            <span class="value-icon">??</span>
+            <div class="value-title">Curated Quality</div>
+            <p class="value-text">Every fabric hand-selected from Pakistan's finest mills and traders</p>
+          </div>
+          <div class="value-card">
+            <span class="value-icon">??</span>
+            <div class="value-title">Honest Pricing</div>
+            <p class="value-text">No hidden markups — fair rates for every family</p>
+          </div>
+          <div class="value-card">
+            <span class="value-icon">??</span>
+            <div class="value-title">Personal Service</div>
+            <p class="value-text">We help you find the right fabric for every occasion</p>
+          </div>
+          <div class="value-card">
+            <span class="value-icon">?</span>
+            <div class="value-title">Wide Selection</div>
+            <p class="value-text">500+ fabric varieties from everyday wear to bridal couture</p>
+          </div>
+        </div>
+
+        <a href="https://wa.me/923001234567?text=Assalam%20o%20Alaikum!%20I%20want%20to%20know%20more%20about%20Khan%20Cloth%20House." target="_blank" rel="noopener" class="btn-royal"><span>Ask Us Anything</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---- SPECIAL OFFERS ------------------------------- -->
+<section class="offers-section" id="offers">
+  <div class="section-inner">
+    <div class="offers-header sr">
+      <div class="eyebrow">
+        <div class="e-line forest"></div>
+        <span class="e-text forest-c">Exclusive Deals</span>
+        <div class="e-line forest"></div>
+      </div>
+      <h2 class="section-title dark">Special <em>Offers</em></h2>
+      <p class="section-sub dark">Limited-time deals on our finest fabric ranges — because every celebration deserves quality at an honest price.</p>
+    </div>
+
+    <div class="offers-grid">
+
+      <!-- Offer 1 — Lawn Special -->
+      <div class="offer-card sr d1">
+        <span class="offer-num">01</span>
+        <div class="offer-badge"><span class="offer-icon">??</span> Summer Deal</div>
+        <h3 class="offer-title">Premium Lawn<br>Fabric</h3>
+        <p class="offer-sub">3-piece suit fabric from top Pakistani brands — Gul Ahmed, Al Karam, and Sapphire prints.</p>
+        <div class="offer-price-row">
+          <span class="offer-price"><sup>Rs.</sup> 2,800</span>
+          <span class="offer-original">Rs. 3,500</span>
+          <span class="offer-discount">20% OFF</span>
+        </div>
+        <a href="https://wa.me/923001234567?text=I%20am%20interested%20in%20the%20Premium%20Lawn%20offer." target="_blank" rel="noopener" class="offer-cta">Order Now <span>?</span></a>
+      </div>
+
+      <!-- Offer 2 — Featured Bridal -->
+      <div class="offer-card featured sr d2">
+        <span class="offer-num">02</span>
+        <div class="offer-badge"><span class="offer-icon">?</span> Most Popular</div>
+        <h3 class="offer-title">Bridal Silk<br>Package</h3>
+        <p class="offer-sub">Pure silk & embroidered organza combo with complimentary dupatta fabric — for the perfect bridal look.</p>
+        <div class="offer-price-row">
+          <span class="offer-price"><sup>Rs.</sup> 12,500</span>
+          <span class="offer-original">Rs. 16,000</span>
+          <span class="offer-discount">22% OFF</span>
+        </div>
+        <a href="https://wa.me/923001234567?text=I%20am%20interested%20in%20the%20Bridal%20Silk%20Package%20offer." target="_blank" rel="noopener" class="offer-cta">Reserve Now <span>?</span></a>
+      </div>
+
+      <!-- Offer 3 — Winter Khaddar -->
+      <div class="offer-card sr d3">
+        <span class="offer-num">03</span>
+        <div class="offer-badge"><span class="offer-icon">??</span> Winter Sale</div>
+        <h3 class="offer-title">Khaddar &<br>Linen Bundle</h3>
+        <p class="offer-sub">Men's premium khaddar + women's linen fabric — 6 metres total. Perfect for the whole family.</p>
+        <div class="offer-price-row">
+          <span class="offer-price"><sup>Rs.</sup> 4,200</span>
+          <span class="offer-original">Rs. 5,400</span>
+          <span class="offer-discount">22% OFF</span>
+        </div>
+        <a href="https://wa.me/923001234567?text=I%20am%20interested%20in%20the%20Khaddar%20and%20Linen%20bundle." target="_blank" rel="noopener" class="offer-cta">Order Now <span>?</span></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ---- TRUST BAND ----------------------------------- -->
+<div class="trust-band">
+  <div class="trust-band-inner">
+    <div class="tb-item sr d1">
+      <span class="tb-icon">??</span>
+      <span class="tb-num">1.5+</span>
+      <span class="tb-label">Years in Business</span>
+    </div>
+    <div class="tb-item sr d2">
+      <span class="tb-icon">??</span>
+      <span class="tb-num">2,000+</span>
+      <span class="tb-label">Satisfied Customers</span>
+    </div>
+    <div class="tb-item sr d3">
+      <span class="tb-icon">??</span>
+      <span class="tb-num">500+</span>
+      <span class="tb-label">Fabric Varieties</span>
+    </div>
+    <div class="tb-item sr d4">
+      <span class="tb-icon">?</span>
+      <span class="tb-num">4.9?</span>
+      <span class="tb-label">Customer Rating</span>
+    </div>
+  </div>
+</div>
+
+<!-- ---- CONTACT -------------------------------------- -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="eyebrow sr" style="margin-bottom:1.2rem;">
+      <div class="e-line gold"></div>
+      <span class="e-text gold">Visit Us</span>
+    </div>
+    <h2 class="section-title light sr" style="margin-bottom:0.5rem;">Come Find Your <em>Perfect Fabric</em></h2>
+    <p class="section-sub light sr" style="margin-bottom:4rem;">Our shop is open six days a week. Walk in or WhatsApp us first — we'll have your fabric ready.</p>
+
+    <div class="contact-grid">
+
+      <div class="contact-left sr-l">
+        <ul class="contact-info-list">
+          <li>
+            <div class="ci-icon">??</div>
+            <div>
+              <span class="ci-lbl">Our Location</span>
+              <span class="ci-val">Shop No. 14, Main Bazar, Gulberg III<br>Lahore, Punjab 54660, Pakistan</span>
+            </div>
+          </li>
+          <li>
+            <div class="ci-icon">??</div>
+            <div>
+              <span class="ci-lbl">Phone</span>
+              <span class="ci-val"><a href="tel:+923001234567">+92 300 123 4567</a></span>
+            </div>
+          </li>
+          <li>
+            <div class="ci-icon">??</div>
+            <div>
+              <span class="ci-lbl">Email</span>
+              <span class="ci-val"><a href="mailto:info@khanclothhouse.pk">info@khanclothhouse.pk</a></span>
+            </div>
+          </li>
+        </ul>
+
+        <a href="https://wa.me/923001234567?text=Assalam%20o%20Alaikum!%20I%20would%20like%20to%20visit%20Khan%20Cloth%20House%20and%20inquire%20about%20fabric." target="_blank" rel="noopener" class="wa-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.524 5.847L.057 23.5a.5.5 0 00.613.613l5.653-1.467A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.367l-.358-.213-3.714.964.983-3.598-.233-.37A9.818 9.818 0 1112 21.818z"/>
+          </svg>
+          Chat on WhatsApp
+        </a>
+
+        <div class="hours-title">Shop Timings</div>
+        <div class="hours-grid">
+          <div class="hr-row"><span class="hr-day">Monday</span><span class="hr-time">10 AM – 9 PM</span></div>
+          <div class="hr-row"><span class="hr-day">Tuesday</span><span class="hr-time">10 AM – 9 PM</span></div>
+          <div class="hr-row"><span class="hr-day">Wednesday</span><span class="hr-time">10 AM – 9 PM</span></div>
+          <div class="hr-row"><span class="hr-day">Thursday</span><span class="hr-time">10 AM – 9 PM</span></div>
+          <div class="hr-row"><span class="hr-day">Friday</span><span class="hr-time">2 PM – 10 PM</span></div>
+          <div class="hr-row"><span class="hr-day">Saturday</span><span class="hr-time">10 AM – 10 PM</span></div>
+        </div>
+      </div>
+
+      <div class="contact-right sr-r">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3401.87!2d74.3476!3d31.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDMxJzEzLjQiTiA3NMKwMjAnNTEuNCJF!5e0!3m2!1sen!2spk!4v1234567890"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Khan Cloth House — Gulberg III Lahore">
+          </iframe>
+        </div>
+        <div class="map-actions">
+          <a href="https://maps.google.com/?q=Gulberg+III+Lahore" target="_blank" rel="noopener" class="map-btn">?? Get Directions</a>
+          <a href="tel:+923001234567" class="map-btn">?? Call the Shop</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ---- FOOTER --------------------------------------- -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-brand-logo">Khan Cloth House</span>
+      <span class="footer-brand-sub">Royal Fabrics · Est. 2023 · Lahore</span>
+      <p class="footer-bio">Curating Pakistan's finest fabrics for families across Lahore. Quality you can feel, prices you can trust, service you will remember.</p>
+    </div>
+    <div>
+      <span class="footer-col-title">Collections</span>
+      <ul class="footer-links">
+        <li><a href="#categories">Men's Fabric</a></li>
+        <li><a href="#categories">Women's Fabric</a></li>
+        <li><a href="#categories">Kids Collection</a></li>
+        <li><a href="#categories">Bridal Collection</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="footer-col-title">Quick Links</span>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#offers">Special Offers</a></li>
+        <li><a href="#contact">Find Us</a></li>
+        <li><a href="https://wa.me/923001234567" target="_blank" rel="noopener">WhatsApp Order</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="footer-col-title">Contact</span>
+      <div class="footer-contact-line">Shop 14, Main Bazar, Gulberg III<br>Lahore, Pakistan</div>
+      <div class="footer-contact-line"><a href="tel:+923001234567">+92 300 123 4567</a></div>
+      <div class="footer-contact-line"><a href="https://wa.me/923001234567" style="color:rgba(130,220,150,0.6);">WhatsApp: +92 300 123 4567</a></div>
+      <div class="footer-contact-line"><a href="mailto:info@khanclothhouse.pk">info@khanclothhouse.pk</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Khan Cloth House, Lahore. All rights reserved.</span>
+    <span class="footer-sig">Fabric of Elegance</span>
+  </div>
+</footer>
+
+<!-- ---- SCRIPTS -------------------------------------- -->
+<script>
+/* Nav scroll behaviour */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, {passive:true});
+
+/* Mobile nav */
+function toggleMob() { document.getElementById('mobNav').classList.toggle('open'); }
+function closeMob()  { document.getElementById('mobNav').classList.remove('open'); }
+document.addEventListener('click', e => {
+  const n = document.getElementById('mobNav');
+  const b = document.querySelector('.hamburger');
+  if (!n.contains(e.target) && !b.contains(e.target)) n.classList.remove('open');
+});
+
+/* Scroll reveals */
+const rObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      /* Stagger siblings in same parent */
+      const parent = entry.target.parentElement;
+      const siblings = parent.querySelectorAll('.sr, .sr-l, .sr-r');
+      if (siblings.length > 1) {
+        siblings.forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 90));
+      } else {
+        entry.target.classList.add('in');
+      }
+      rObs.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.1, rootMargin: '0px 0px -30px 0px'});
+document.querySelectorAll('.sr, .sr-l, .sr-r').forEach(el => rObs.observe(el));
+
+/* Active nav highlight */
+const sects  = document.querySelectorAll('section[id]');
+const navAs  = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sects.forEach(s => { if (window.scrollY >= s.offsetTop - 90) cur = s.id; });
+  navAs.forEach(a => { a.style.color = a.getAttribute('href')==='#'+cur ? 'var(--gold-lt)' : ''; });
+}, {passive:true});
+</script>
+</body>
+</html>
